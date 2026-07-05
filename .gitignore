@@ -1,0 +1,112 @@
+# Sync .project/sourceTexts/ folder (source text files)
+
+# Don't sync user-specific SQLite databases
+.project/*.sqlite
+
+# Don't sync SQLite auxiliary files
+.project/*.sqlite-wal
+.project/*.sqlite-shm
+
+# Don't sync user-specific files
+.project/complete_drafts.txt
+.project/localProjectSettings.json
+.project/localProjectSwap.json
+copilot-messages.log
+
+# Archive formats
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.gz
+*.bz2
+*.xz
+
+# Windows executables and installers
+*.exe
+*.msi
+*.bat
+*.cmd
+*.com
+*.scr
+*.dll
+
+# macOS executables and disk images
+*.dmg
+*.pkg
+
+# Disk images and virtual machine files
+*.iso
+*.img
+*.vhd
+*.vmdk
+
+# System files
+.DS_Store
+.project/attachments/files/**
+
+# Root/editor artifacts
+.idea/
+.vscode/
+.vs/
+*.iml
+**/.claude/settings.local.json
+
+# Google Drive desktop temp staging folders
+.tmp.driveupload/
+.tmp.drivedownload/
+
+# Dart/Flutter build artifacts
+.dart_tool/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/build/
+**/coverage/
+
+# Environment and secret files
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!.env.template
+!**/.env.example
+!**/.env.template
+
+# Common local secret artifacts
+*.pem
+*.p12
+*.pfx
+*.key
+*.crt
+*.cer
+*.ovpn
+*.mobileprovision
+*service-account*.json
+*credentials*.json
+
+# Firebase CLI state and npm installs
+.firebase/
+node_modules/
+firebase-debug.log
+firebase-debug.*.log
+flutterfire-debug.log
+*.log
+
+# Android signing material
+**/android/key.properties
+**/*.jks
+**/*.keystore
+
+# Generated app config bundles
+firebase/config/apps/*/*.generated.env
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase.json
+**/lib/firebase_options.dart
+**/lib/firebase_options.json

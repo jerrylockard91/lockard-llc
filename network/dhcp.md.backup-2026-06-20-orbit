@@ -1,0 +1,16 @@
+# DHCP
+
+## Purpose
+
+Document DHCP state, router reservation needs, and PXE-related DHCP behavior.
+
+## Router Reservation Task
+
+Set a DHCP reservation for:
+
+- MAC: `dc:a6:32:a6:eb:8d`.
+- Desired IP: `192.168.12.167`.
+
+## PXE Proxy DHCP
+
+`dnsmasq` is documented as active for PXE/TFTP proxy behavior on the LAN.

@@ -1,0 +1,15 @@
+# Cameras
+
+## Purpose
+
+Track planned and configured cameras for `lockard-llc`.
+
+## Planned Cameras
+
+- 2 TP-Link Tapo indoor cameras.
+- 1 Wyze indoor RTSP camera.
+- 1 Wyze outdoor RTSP camera.
+
+## Current State
+
+No configured camera streams are documented yet.

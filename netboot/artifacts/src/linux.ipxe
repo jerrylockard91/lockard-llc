@@ -1,0 +1,28 @@
+#!ipxe
+# Lockard LLC Netboot - Linux Distributions
+set lockard_netboot_url http://192.168.12.167/netboot.xyz
+:menu_linux
+menu
+item --gap --  Lockard LLC Netboot - Linux
+item --gap --  lockard.tech local self-host
+item --gap --  ----------------------------
+item --key n netbootxyz_local    netboot.xyz local (Lockard LLC)
+item --key f netbootxyz_public   netboot.xyz public fallback
+item --key d debian              Debian Net Installer
+item --key u ubuntu              Ubuntu Net Installer
+item --key a arch                Arch Linux
+item --key b back                Back to Main Menu
+choose --default netbootxyz_local --timeout 15000 target || goto menu_linux
+goto ${target}
+:netbootxyz_local
+iseq ${platform} efi && chain ${lockard_netboot_url}/ipxe/netboot.xyz.efi || chain ${lockard_netboot_url}/ipxe/netboot.xyz.lkrn || goto menu_linux
+:netbootxyz_public
+chain https://boot.netboot.xyz || goto menu_linux
+:debian
+goto netbootxyz_local
+:ubuntu
+goto netbootxyz_local
+:arch
+goto netbootxyz_local
+:back
+chain main.ipxe || goto menu_linux

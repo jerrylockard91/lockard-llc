@@ -1,0 +1,18 @@
+#!ipxe
+# Lockard LLC Netboot - Windows PE
+:menu_win
+menu
+item --gap --  Lockard LLC Netboot - Windows
+item --gap --  ------------------------------
+item --key w winpe               Windows PE (wimboot)
+item --key b back                Back to Main Menu
+choose --default winpe --timeout 15000 target || goto menu_win
+goto ${target}
+:winpe
+kernel wimboot
+initrd bootmgr          bootmgr
+initrd bootmgr.efi      bootmgr.efi
+initrd sources/boot.wim boot.wim
+boot || goto menu_win
+:back
+chain main.ipxe || goto menu_win

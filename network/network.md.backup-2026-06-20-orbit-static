@@ -1,0 +1,26 @@
+# Network
+
+## Purpose
+
+Document known network state and recommendations for `lockard-llc`.
+
+## Current Documented Addressing
+
+- LAN IP: `192.168.12.167`.
+- Network: `192.168.12.0/24`.
+- Default gateway: `192.168.12.1`.
+- Primary interface: `wlan0`.
+- mDNS name: `lockard-llc.local`.
+
+## Current Routing At Audit
+
+```text
+default via 192.168.12.1 dev wlan0 proto dhcp src 192.168.12.167 metric 600
+192.168.12.0/24 dev wlan0 proto kernel scope link src 192.168.12.167 metric 600
+```
+
+## Recommendations
+
+- Move to wired Ethernet if possible.
+- Reserve `192.168.12.167` for the Pi in the router.
+- Prefer VPN remote access over public port forwarding.

@@ -1,0 +1,67 @@
+{
+  "name": "lockard-llc workspace",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "workspaceFolder": "/workspaces/lockard-llc",
+  "forwardPorts": [
+    8080,
+    4000,
+    5000,
+    5001,
+    8085,
+    8086,
+    9099
+  ],
+  "portsAttributes": {
+    "8080": {
+      "label": "landing docker/nginx"
+    },
+    "4000": {
+      "label": "firebase emulator ui",
+      "onAutoForward": "notify"
+    },
+    "5000": {
+      "label": "firebase hosting emulator"
+    },
+    "5001": {
+      "label": "firebase functions emulator"
+    },
+    "8085": {
+      "label": "firestore emulator"
+    },
+    "8086": {
+      "label": "database emulator"
+    },
+    "9099": {
+      "label": "auth emulator"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode-remote.remote-containers",
+        "ms-azuretools.vscode-docker",
+        "dart-code.dart-code",
+        "dart-code.flutter",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "usernamehw.errorlens",
+        "eamodio.gitlens",
+        "yzhang.markdown-all-in-one",
+        "redhat.vscode-yaml",
+        "firebase.firebase-vscode",
+        "ms-vscode.live-server",
+        "ms-vscode.vscode-typescript-next",
+        "AntoineGtr.flutter-icons",
+        "ms-azuretools.vscode-containers"
+      ],
+      "settings": {
+        "terminal.integrated.cwd": "/workspaces/lockard-llc"
+      }
+    }
+  },
+  "postCreateCommand": "dart pub get && (cd apps/landing && flutter pub get) && if [ -d firebase/functions ]; then (cd firebase/functions && npm install); fi",
+  "postStartCommand": "git config --global --add safe.directory /workspaces/lockard-llc"
+}

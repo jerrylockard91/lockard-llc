@@ -1,0 +1,103 @@
+{
+  "project_name": "Lockard LLC",
+  "project_id": "lockard-llc",
+  "current_phase": "Multi-app stabilization and AI governance hardening",
+  "phase_goal": "Keep landing deployable on Firebase Hosting, keep dvoGPT assistant workflows stable, and keep Codex and Gemini memory/prompt systems synchronized.",
+  "architecture_overview": {
+    "pattern": "Monorepo with Flutter apps managed by Melos plus a standalone Next.js app",
+    "local_app_roots": [
+      "apps/landing",
+      "apps/petpass",
+      "apps/dvogpt"
+    ],
+    "flutter_workspace_roots": [
+      "apps/landing",
+      "apps/petpass"
+    ],
+    "independent_app_roots": [
+      "apps/dvogpt"
+    ],
+    "config_roots": [
+      "firebase/config/apps/landing",
+      "firebase/config/apps/petpass",
+      "firebase/config/apps/dvogpt"
+    ],
+    "notes": [
+      "Root pubspec workspace currently includes landing and petpass.",
+      "Melos scripts are currently declared in melos.yaml.",
+      "dvoGPT uses a separate npm workflow and is not part of Melos execution."
+    ]
+  },
+  "domains": {
+    "landing": "https://lockard.llc",
+    "dvogpt": "https://dvogpt.lockard.llc",
+    "petpass": "https://petpass.help"
+  },
+  "stack": {
+    "landing": "Flutter + Dart + Firebase",
+    "petpass": "Flutter + Dart + Firebase",
+    "dvogpt": "Next.js 15 + React 18 + TypeScript + Firebase + Gemini"
+  },
+  "build_and_deploy": {
+    "landing_release_command": "dart run melos run release:landing",
+    "landing_deploy_command": "dart run melos run deploy:landing",
+    "landing_deploy_inner_command": "npx firebase deploy --only hosting",
+    "landing_hosting_site": "main-lockard",
+    "landing_hosting_public_dir": "apps/landing/build/web",
+    "petpass_release_command": "dart run melos run release:petpass",
+    "petpass_deploy_status": "Hosting deploy not wired in repo scripts; manual hosting workflow",
+    "dvogpt_commands": [
+      "npm run dev",
+      "npm run lint",
+      "npm run type-check",
+      "npm run build"
+    ]
+  },
+  "melos_state": {
+    "scripts_source": "melos.yaml",
+    "known_caveat": "If melos run returns NoScriptException, pubspec Melos script config is out of sync and must be reconciled before relying on scripted runs."
+  },
+  "dvogpt_runtime": {
+    "interaction_mode": "assistant-first",
+    "computer_use": "paused and surfaced as coming soon",
+    "firebase_workspace_storage": "Realtime Database when configured, fallback when unconfigured",
+    "resilience": "Gemini 503/high-demand retry and user-facing fallback messaging implemented"
+  },
+  "decision_policy": {
+    "do_not_guess_names": true,
+    "ask_when_unclear": true,
+    "preserve_approved_terms": [
+      "Home",
+      "Support Style",
+      "Self-Guided",
+      "Advocate",
+      "My Forms",
+      "Review Forms",
+      "Saved Help",
+      "Pet Advocate",
+      "PetPass"
+    ]
+  },
+  "prompt_policy": {
+    "ordered_system_prompts_path": "ai/prompts/system",
+    "must_check_before_every_answer": true
+  },
+  "memory_policy": {
+    "mirror_codex_gemini": true,
+    "auto_prune_sessions": true,
+    "max_session_snapshots_per_agent": 20,
+    "no_placeholders": true,
+    "no_legacy_paths": true
+  },
+  "quality_policy": {
+    "no_dead_code": true,
+    "no_duplicate_generated_artifacts": true,
+    "no_secrets_committed": true,
+    "required_checks": [
+      "dart run melos run analyze",
+      "dart run melos run test",
+      "dart run melos run check:repo:strict"
+    ]
+  },
+  "last_updated": "2026-04-14T00:00:00Z"
+}

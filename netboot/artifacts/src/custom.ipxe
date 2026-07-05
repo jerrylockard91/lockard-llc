@@ -1,0 +1,13 @@
+#!ipxe
+# Lockard LLC Netboot - Custom Entries
+:menu_custom
+menu
+item --gap --  Lockard LLC Netboot - Custom
+item --gap --  -----------------------------
+item --gap --  (Nothing configured yet)
+item --gap --  Add entries in src/custom.ipxe
+item --key b back                Back to Main Menu
+choose target || goto menu_custom
+goto ${target}
+:back
+chain main.ipxe || goto menu_custom

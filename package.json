@@ -1,0 +1,8 @@
+{
+  "name": "lockard-llc",
+  "private": true,
+  "workspaces": [
+    "admin",
+    "apps/dvogpt"
+  ]
+}

@@ -1,0 +1,57 @@
+export enum SessionStatus {
+  IDLE = 'IDLE',
+  THINKING = 'THINKING',
+  BROWSING = 'BROWSING',
+  WAITING_FOR_APPROVAL = 'WAITING_FOR_APPROVAL',
+  COMPLETED = 'COMPLETED',
+  FAILED = 'FAILED'
+}
+
+export enum WorkflowStatus {
+  DRAFT = 'DRAFT',
+  RUNNING = 'RUNNING',
+  PAUSED = 'PAUSED',
+  COMPLETED = 'COMPLETED',
+  FAILED = 'FAILED'
+}
+
+export enum ToolKind {
+  BROWSERBASE = 'BROWSERBASE',
+  PLAYWRIGHT = 'PLAYWRIGHT',
+  FETCH = 'FETCH',
+  SEARCH = 'SEARCH',
+  FORM_FILL = 'FORM_FILL',
+  CACHE = 'CACHE',
+  VOICE = 'VOICE',
+  HUMAN_IN_LOOP = 'HUMAN_IN_LOOP'
+}
+
+export enum ResourceCategory {
+  HOUSING = 'HOUSING',
+  THERAPY = 'THERAPY',
+  BENEFITS = 'BENEFITS',
+  LEGAL = 'LEGAL',
+  SHELTER = 'SHELTER',
+  SAFETY = 'SAFETY'
+}
+
+export enum ProviderType {
+  AI = 'AI',
+  HOUSING = 'HOUSING',
+  THERAPY = 'THERAPY',
+  BENEFITS = 'BENEFITS',
+  LEGAL = 'LEGAL',
+  SHELTER = 'SHELTER'
+}
+
+export enum ProviderStatus {
+  ACTIVE = 'ACTIVE',
+  DISABLED = 'DISABLED',
+  UNCONFIGURED = 'UNCONFIGURED'
+}
+
+export enum SearchStatus {
+  PENDING = 'PENDING',
+  COMPLETED = 'COMPLETED',
+  FAILED = 'FAILED'
+}

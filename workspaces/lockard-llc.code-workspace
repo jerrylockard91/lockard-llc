@@ -1,0 +1,41 @@
+{
+  "folders": [
+    {
+      "name": "repo",
+      "path": ".."
+    },
+    {
+      "name": "admin",
+      "path": "../admin"
+    },
+    {
+      "name": "landing",
+      "path": "../apps/landing"
+    },
+    {
+      "name": "dvogpt",
+      "path": "../apps/dvogpt"
+    },
+    {
+      "name": "tests",
+      "path": "../tests"
+    }
+  ],
+  "settings": {
+    "workbench.editor.labelFormat": "medium",
+    "search.useIgnoreFiles": true,
+    "search.followSymlinks": false
+  },
+  "extensions": {
+    "recommendations": [
+      "dart-code.dart-code",
+      "dart-code.flutter",
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "usernamehw.errorlens",
+      "eamodio.gitlens",
+      "yzhang.markdown-all-in-one",
+      "redhat.vscode-yaml"
+    ]
+  }
+}

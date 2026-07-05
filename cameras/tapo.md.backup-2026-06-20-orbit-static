@@ -1,0 +1,74 @@
+# TP-Link Tapo Cameras
+
+## Purpose
+
+Document TP-Link Tapo camera setup and operations for `lockard-llc`.
+
+## Current State
+
+Two TP-Link Tapo indoor cameras were planned. One Tapo camera is now documented.
+
+## Cameras
+
+### orbit
+
+#### Purpose
+
+Document the TP-Link Tapo camera named `orbit`.
+
+#### Identity
+
+- Name: `orbit`.
+- Location: living room.
+- Current IP: `192.168.12.132`.
+- MAC address: `98:BA:5F:5F:B7:66`.
+- Camera account username: not stored here.
+- Camera account password: not stored here.
+
+#### Evidence
+
+- `OBSERVED:` On 2026-06-20, `192.168.12.132` responded to ICMP ping from `lockard-llc`.
+- `OBSERVED:` On 2026-06-20, `ip neigh show 192.168.12.132` reported MAC `98:ba:5f:5f:b7:66` on `wlan0`.
+- `DOCUMENTED:` User identified the camera as `orbit` in the living room and provided current network identity.
+
+#### Network Plan
+
+- Reserve `192.168.12.132` for MAC `98:BA:5F:5F:B7:66` in the router DHCP reservation/static lease table.
+- Keep the camera on the LAN or an IoT/camera network that can reach the Raspberry Pi camera server.
+- Do not expose camera management or RTSP ports directly to the internet.
+
+#### Static IP Procedure
+
+Preferred method:
+
+1. Log in to the router at the documented gateway, currently `192.168.12.1`.
+2. Open the DHCP, LAN, or address reservation page.
+3. Add a reservation/static lease:
+   - Device name: `orbit`.
+   - MAC address: `98:BA:5F:5F:B7:66`.
+   - Reserved IP: `192.168.12.132`.
+4. Save/apply the router configuration.
+5. Reboot the camera or renew its DHCP lease.
+6. Verify from `lockard-llc`:
+
+```bash
+ping -c 2 192.168.12.132
+ip neigh show 192.168.12.132
+```
+
+Rollback:
+
+1. Remove the DHCP reservation/static lease for `98:BA:5F:5F:B7:66` from the router.
+2. Reboot the camera or renew its DHCP lease.
+3. Confirm the camera receives a DHCP address.
+
+#### Stream State
+
+No RTSP or WebRTC stream URL is documented yet.
+
+#### Security Notes
+
+- Do not store the camera password in repository markdown.
+- Store camera credentials in a password manager or protected secret store.
+- Use strong unique credentials for every camera.
+- Disable UPnP on cameras and the router if possible.

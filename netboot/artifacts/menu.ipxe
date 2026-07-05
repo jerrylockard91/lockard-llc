@@ -1,0 +1,3 @@
+#!ipxe
+# Lockard LLC Netboot - Entry Point
+chain src/main.ipxe || echo Failed to load menu && shell

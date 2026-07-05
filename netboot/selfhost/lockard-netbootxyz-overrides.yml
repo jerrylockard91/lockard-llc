@@ -1,0 +1,26 @@
+---
+# Lockard LLC overrides for a self-hosted netboot.xyz build.
+#
+# Usage from netboot/upstream/netboot.xyz:
+#   cp ../../selfhost/lockard-netbootxyz-overrides.yml user_overrides.yml
+#   ansible-playbook site.yml
+
+site_name: lockard.tech
+boot_domain: 192.168.12.167/netboot.xyz
+boot_version: "3.x"
+
+generate_menus: true
+generate_disks: true
+generate_checksums: true
+generate_local_vars: true
+make_num_jobs: 1
+
+bootloader_tftp_enabled: false
+bootloader_http_enabled: true
+bootloader_https_enabled: false
+
+early_menu_enabled: true
+early_menu_contents: |
+  ### Lockard LLC local netboot environment
+  ### Domain brand: lockard.tech
+  ### LAN boot endpoint: http://192.168.12.167/netboot.xyz/

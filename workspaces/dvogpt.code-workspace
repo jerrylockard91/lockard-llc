@@ -1,0 +1,68 @@
+{
+  "folders": [
+    {
+      "name": "dvogpt",
+      "path": "../apps/dvogpt"
+    },
+    {
+      "name": "admin",
+      "path": "../admin"
+    }
+  ],
+  "settings": {
+    "workbench.editor.labelFormat": "medium",
+    "search.useIgnoreFiles": true,
+    "search.followSymlinks": false,
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit",
+      "source.organizeImports": "explicit"
+    },
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "files.exclude": {
+      "**/.next": true,
+      "**/node_modules": true,
+      "**/coverage": true,
+      "**/build": true,
+      "**/out": true,
+      "**/*.tsbuildinfo": true
+    },
+    "search.exclude": {
+      "**/.next": true,
+      "**/node_modules": true,
+      "**/coverage": true,
+      "**/build": true,
+      "**/out": true,
+      "**/*.tsbuildinfo": true
+    },
+    "files.watcherExclude": {
+      "**/.next/**": true,
+      "**/node_modules/**": true,
+      "**/coverage/**": true,
+      "**/build/**": true,
+      "**/out/**": true
+    },
+    "git.autofetch": true,
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "typescript.updateImportsOnFileMove.enabled": "always",
+    "typescript.inlayHints.parameterNames.enabled": "all",
+    "typescript.inlayHints.variableTypes.enabled": true,
+    "typescript.inlayHints.propertyDeclarationTypes.enabled": true
+  },
+  "extensions": {
+    "recommendations": [
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "usernamehw.errorlens",
+      "eamodio.gitlens",
+      "yzhang.markdown-all-in-one",
+      "redhat.vscode-yaml",
+      "editorconfig.editorconfig",
+      "mikestead.dotenv",
+      "streetsidesoftware.code-spell-checker",
+      "ms-vscode.vscode-typescript-next"
+    ]
+  }
+}

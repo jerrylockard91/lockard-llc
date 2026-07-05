@@ -1,0 +1,28 @@
+#!ipxe
+# Lockard LLC Netboot - Main Menu
+:start
+menu
+item --gap --  Lockard LLC Netboot
+item --gap --  lockard.tech / Raspberry Pi PXE Server
+item --gap --  -------------------------
+item --key l linux                Linux Distributions
+item --key w windows              Windows PE
+item --key t tools                Utilities
+item --key c custom               Custom
+item --key s shell                iPXE Shell
+item --key x exit                 Exit to BIOS
+choose --default start --timeout 30000 target || goto start
+goto ${target}
+:linux
+chain src/linux.ipxe || goto start
+:windows
+chain src/windows.ipxe || goto start
+:tools
+chain src/tools.ipxe || goto start
+:custom
+chain src/custom.ipxe || goto start
+:shell
+shell
+goto start
+:exit
+exit

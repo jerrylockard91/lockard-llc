@@ -1,0 +1,6 @@
+# Local signing config (do not commit real secrets)
+# Prefer env vars: ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD, ANDROID_STORE_FILE, ANDROID_STORE_PASSWORD
+keyAlias=CHANGE_ME
+keyPassword=CHANGE_ME
+storeFile=CHANGE_ME
+storePassword=CHANGE_ME

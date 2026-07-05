@@ -1,0 +1,21 @@
+#!ipxe
+# Lockard LLC Netboot - Utilities
+:menu_tools
+menu
+item --gap --  Lockard LLC Netboot - Utilities
+item --gap --  --------------------------------
+item --key s shell               iPXE Shell
+item --key r reboot              Reboot System
+item --key p poweroff            Power Off System
+item --key b back                Back to Main Menu
+choose target || goto menu_tools
+goto ${target}
+:shell
+shell
+goto menu_tools
+:reboot
+reboot
+:poweroff
+poweroff
+:back
+chain main.ipxe || goto menu_tools

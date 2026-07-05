@@ -1,0 +1,104 @@
+name: lockard_llc
+packages:
+  - apps/landing
+  - apps/petpass
+scripts:
+  get:
+    run: dart run melos exec -- flutter pub get
+  clean:
+    run: dart run melos exec -- flutter clean
+  analyze:
+    run: dart run melos exec -- flutter analyze
+  test:
+    run: dart run melos exec -- flutter test
+  format:
+    run: dart run melos exec -- dart format lib test
+  get:core:
+    run: dart run melos run get
+  clean:core:
+    run: dart run melos run clean
+  get:landing:
+    run: dart run melos exec --scope=landing -- flutter pub get
+  analyze:core:
+    run: dart run melos run analyze
+  analyze:landing:
+    run: dart run melos exec --scope=landing -- flutter analyze
+  test:core:
+    run: dart run melos run test
+  test:landing:
+    run: dart run melos exec --scope=landing -- flutter test
+  format:core:
+    run: dart run melos run format
+  format:landing:
+    run: dart run melos exec --scope=landing -- dart format lib test
+  clean:landing:
+    run: dart run melos exec --scope=landing -- flutter clean
+  get:petpass:
+    run: dart run melos exec --scope=petpass -- flutter pub get
+  analyze:petpass:
+    run: dart run melos exec --scope=petpass -- flutter analyze
+  test:petpass:
+    run: dart run melos exec --scope=petpass -- flutter test
+  format:petpass:
+    run: dart run melos exec --scope=petpass -- dart format lib test
+  clean:petpass:
+    run: dart run melos exec --scope=petpass -- flutter clean
+  help:root:
+    run: >-
+      printf '%s\n' 'Root usage: dart run melos run <script>' '' 'Workspace scripts:' '  get' '  clean' '  analyze' '  test' '  format' '  get:core' '  clean:core' '  analyze:core' '  test:core' '  format:core' '' 'Landing scripts:' '  get:landing' '  analyze:landing' '  test:landing' '  format:landing' '  clean:landing' '  landing:web' '  build:landing:web' '  release:landing' '  firebase:landing:configure' '  deploy:landing' '  ship:landing' '' 'Petpass scripts:' '  get:petpass' '  analyze:petpass' '  test:petpass' '  format:petpass' '  clean:petpass' '  petpass:web' '  build:petpass:web' '  release:petpass' '  firebase:petpass:configure' '  deploy:petpass' '  ship:petpass' '' 'Combined release/deploy scripts:' '  release:core' '  deploy:core' '  ship:core'
+  help:landing:
+    run: >-
+      printf '%s\n' 'Landing command pattern: dart run melos run <landing-script>' '' 'Available landing scripts:' '  get:landing' '  analyze:landing' '  test:landing' '  format:landing' '  clean:landing' '  landing:web' '  build:landing:web' '  release:landing' '  firebase:landing:configure' '  deploy:landing' '  ship:landing' '' 'Direct commands inside apps/landing:' '  flutter pub get' '  flutter analyze' '  flutter test' '  dart format lib test' '  flutter clean' '  flutter run -d web-server' '  flutter build web --release --dart-define-from-file=../../firebase/config/apps/landing/.env'
+  help:petpass:
+    run: >-
+      printf '%s\n' 'Petpass command pattern: dart run melos run <petpass-script>' '' 'Available petpass scripts:' '  get:petpass' '  analyze:petpass' '  test:petpass' '  format:petpass' '  clean:petpass' '  petpass:web' '  build:petpass:web' '  release:petpass' '  firebase:petpass:configure' '  deploy:petpass' '  ship:petpass' '' 'Direct commands inside apps/petpass:' '  flutter pub get' '  flutter analyze' '  flutter test' '  dart format lib test' '  flutter clean' '  flutter run -d web-server' '  flutter build web --release --dart-define-from-file=../../firebase/config/apps/petpass/.env'
+  landing:web:
+    run: dart run melos exec --scope=landing -- flutter run -d web-server
+  build:landing:web:
+    run: dart run melos exec --scope=landing -- flutter build web --release
+  release:landing:
+    run: dart run melos exec --scope=landing -- flutter build web --release --dart-define-from-file=../../firebase/config/apps/landing/.env
+  firebase:landing:configure:
+    run: dart run melos exec --scope=landing -- flutterfire configure --yes --project=main-lockard
+  petpass:web:
+    run: dart run melos exec --scope=petpass -- flutter run -d web-server
+  build:petpass:web:
+    run: dart run melos exec --scope=petpass -- flutter build web --release
+  release:petpass:
+    run: dart run melos exec --scope=petpass -- flutter build web --release --dart-define-from-file=../../firebase/config/apps/petpass/.env
+  firebase:petpass:configure:
+    run: dart run melos exec --scope=petpass -- flutterfire configure --yes --project=petpass-dvogpt
+  build:core:web:
+    steps:
+      - dart run melos run build:landing:web
+      - dart run melos run build:petpass:web
+  release:core:
+    steps:
+      - dart run melos run release:landing
+      - dart run melos run release:petpass
+  release:all:
+    run: dart run melos run release:core
+  deploy:landing:
+    run: dart run melos exec --scope=landing -- npx firebase deploy --only hosting
+  deploy:petpass:
+    run: printf '%s\n' 'Firebase Hosting deployment is not configured in this repo. Deploy apps/petpass/build/web with your hosting workflow.'
+  deploy:core:
+    steps:
+      - dart run melos run deploy:landing
+      - dart run melos run deploy:petpass
+  deploy:all:
+    run: dart run melos run deploy:core
+  ship:landing:
+    steps:
+      - dart run melos run release:landing
+      - dart run melos run deploy:landing
+  ship:petpass:
+    steps:
+      - dart run melos run release:petpass
+      - dart run melos run deploy:petpass
+  ship:core:
+    steps:
+      - dart run melos run ship:landing
+      - dart run melos run ship:petpass
+  ship:all:
+    run: dart run melos run ship:core
