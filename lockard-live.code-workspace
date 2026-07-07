@@ -1,0 +1,25 @@
+{
+    "folders": [
+        {
+            "path": "src/apps/lockard-live"
+        }
+    ],
+    "settings": {
+        "terminal.integrated.cwd": "${workspaceFolder}",
+        "files.exclude": {
+            "**/.git": true,
+            "**/node_modules": true,
+            "**/dist": true
+        },
+        "search.exclude": {
+            "**/node_modules": true,
+            "**/dist": true
+        }
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-vscode.remote-ssh",
+            "anthropic.claude-code"
+        ]
+    }
+}

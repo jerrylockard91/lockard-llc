@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Conversation {
+  id        String   @id @default(cuid())
+  title     String
+  summary   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  messages  Message[]
+}
+
+model Message {
+  id             String        @id @default(cuid())
+  conversationId String
+  role           String
+  content        String
+  createdAt      DateTime      @default(now())
+  conversation   Conversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+}
+
+model Workflow {
+  id          String         @id @default(cuid())
+  name        String
+  description String
+  status      String         @default("DRAFT")
+  template    String
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model BrowserSession {
+  id          String         @id @default(cuid())
+  label       String
+  status      String         @default("IDLE")
+  currentUrl  String?
+  contextId   String?
+  screenshot  String?
+  metadata    Json?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model AgentRun {
+  id          String     @id @default(cuid())
+  name        String
+  status      String
+  objective   String
+  context     Json?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model ToolInvocation {
+  id          String     @id @default(cuid())
+  kind        String
+  label       String
+  payload     Json
+  result      Json?
+  createdAt   DateTime   @default(now())
+}
+
+model SurvivorProfile {
+  id                       String           @id @default(cuid())
+  displayName              String?
+  county                   String?
+  state                    String?
+  zipCode                  String?
+  preferredLanguage        String?
+  hasChildren              Boolean?
+  needsEmergencyHousing    Boolean          @default(false)
+  needsTherapy             Boolean          @default(false)
+  needsBenefitsHelp        Boolean          @default(false)
+  needsLegalHelp           Boolean          @default(false)
+  needsTransportation      Boolean          @default(false)
+  needsSafetyPlanning      Boolean          @default(false)
+  riskNotes                String?
+  createdAt                DateTime         @default(now())
+  updatedAt                DateTime         @updatedAt
+  intakes                  IntakeSubmission[]
+  searches                 ResourceSearch[]
+  aiSessions               AiSession[]
+}
+
+model IntakeSubmission {
+  id                       String           @id @default(cuid())
+  survivorProfileId        String?
+  situationSummary         String
+  immediateDanger          Boolean          @default(false)
+  housingUrgency           String?
+  therapyInterest          String?
+  benefitsInterest         String?
+  legalNeeds               String?
+  notes                    Json?
+  createdAt                DateTime         @default(now())
+  updatedAt                DateTime         @updatedAt
+  survivorProfile          SurvivorProfile? @relation(fields: [survivorProfileId], references: [id], onDelete: SetNull)
+}
+
+model AiSession {
+  id                       String           @id @default(cuid())
+  survivorProfileId        String?
+  model                    String
+  purpose                  String
+  systemPromptVersion      String
+  input                    Json
+  output                   Json?
+  createdAt                DateTime         @default(now())
+  updatedAt                DateTime         @updatedAt
+  survivorProfile          SurvivorProfile? @relation(fields: [survivorProfileId], references: [id], onDelete: SetNull)
+}
+
+model ResourceProvider {
+  id                       String           @id @default(cuid())
+  key                      String           @unique
+  name                     String
+  type                     String
+  status                   String           @default("UNCONFIGURED")
+  baseUrl                  String?
+  metadata                 Json?
+  createdAt                DateTime         @default(now())
+  updatedAt                DateTime         @updatedAt
+  searches                 ResourceSearch[]
+}
+
+model ResourceSearch {
+  id                       String           @id @default(cuid())
+  survivorProfileId        String?
+  providerId               String?
+  category                 String
+  query                    String
+  filters                  Json?
+  status                   String           @default("PENDING")
+  resultCount              Int              @default(0)
+  results                  Json?
+  createdAt                DateTime         @default(now())
+  updatedAt                DateTime         @updatedAt
+  survivorProfile          SurvivorProfile? @relation(fields: [survivorProfileId], references: [id], onDelete: SetNull)
+  provider                 ResourceProvider? @relation(fields: [providerId], references: [id], onDelete: SetNull)
+}
+
+model Camera {
+  id         String   @id @default(cuid())
+  name       String
+  location   String
+  rtspUrl    String
+  username   String?
+  password   String?
+  resolution String
+  fps        Int
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

@@ -1,0 +1,10 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mediamtx
+    restart: always
+    network_mode: host
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+      - /srv/lockard/cameras:/srv/lockard/cameras
+      - /var/log/lockard/mediamtx:/var/log/mediamtx

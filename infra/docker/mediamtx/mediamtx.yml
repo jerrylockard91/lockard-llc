@@ -1,0 +1,6 @@
+logLevel: info
+paths:
+  orbit:
+    source: rtsp://covky41011:CHANGE_ME@192.168.1.192:554/
+  explorer:
+    source: rtsp://covky41011:CHANGE_ME@192.168.1.232:554/

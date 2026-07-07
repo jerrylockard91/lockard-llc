@@ -1,38 +1,16 @@
-# Lockard LLC Monorepo
+# React + Vite
 
-The unified workspace for survivor-focused advocacy products.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Overview
+Currently, two official plugins are available:
 
-Lockard LLC builds safety-first, trauma-informed technology to support survivors and their families.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-- **`apps/landing`**: The public front door. A Flutter web application that communicates our mission, values, and provides a secure contact path.
-- **`apps/dvogpt`**: The flagship digital advocate. A Next.js application providing a secure `ChatUI` for triage, planning, and resource navigation.
-- **`admin`**: The shared engine. A Node.js backend that centralizes AI logic, Prisma schemas, and Firebase Admin management for the entire ecosystem.
-- **`apps/petpass`**: Survivor-pet continuity. A Flutter application focused on pet safety and records.
+## React Compiler
 
-## Quick Start
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-1. **Bootstrap Node Workspaces**:
-   ```bash
-   npm install
-   ```
+## Expanding the ESLint configuration
 
-2. **Bootstrap Flutter Workspaces**:
-   ```bash
-   dart pub get
-   dart run melos run get
-   ```
-
-3. **Start Development**:
-   - Shared Server: `npm run dev -w admin`
-   - dvoGPT: `npm run dev -w apps/dvogpt`
-   - Landing: `dart run melos run landing:web`
-
-## Documentation
-
-Detailed guides are available in the `docs/` directory:
-- [Workspace Overview](docs/WORKSPACE.md)
-- [Architecture](docs/arch/README.md)
-- [Development Guide](docs/dev/README.md)
-- [Deployment Guide](docs/deploy/README.md)
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
