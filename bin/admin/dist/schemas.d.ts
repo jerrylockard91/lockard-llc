@@ -126,6 +126,72 @@ export declare const resourceSearchSchema: z.ZodObject<{
     } | undefined;
     filters?: Record<string, unknown> | undefined;
 }>;
+export declare const createCameraSchema: z.ZodObject<{
+    name: z.ZodString;
+    location: z.ZodString;
+    rtspUrl: z.ZodString;
+    username: z.ZodOptional<z.ZodString>;
+    password: z.ZodOptional<z.ZodString>;
+    resolution: z.ZodString;
+    fps: z.ZodNumber;
+    isActive: z.ZodDefault<z.ZodBoolean>;
+}, "strip", z.ZodTypeAny, {
+    name: string;
+    location: string;
+    rtspUrl: string;
+    resolution: string;
+    fps: number;
+    isActive: boolean;
+    username?: string | undefined;
+    password?: string | undefined;
+}, {
+    name: string;
+    location: string;
+    rtspUrl: string;
+    resolution: string;
+    fps: number;
+    username?: string | undefined;
+    password?: string | undefined;
+    isActive?: boolean | undefined;
+}>;
+export declare const updateCameraSchema: z.ZodObject<{
+    name: z.ZodOptional<z.ZodString>;
+    location: z.ZodOptional<z.ZodString>;
+    rtspUrl: z.ZodOptional<z.ZodString>;
+    username: z.ZodOptional<z.ZodOptional<z.ZodString>>;
+    password: z.ZodOptional<z.ZodOptional<z.ZodString>>;
+    resolution: z.ZodOptional<z.ZodString>;
+    fps: z.ZodOptional<z.ZodNumber>;
+    isActive: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
+}, "strip", z.ZodTypeAny, {
+    name?: string | undefined;
+    location?: string | undefined;
+    rtspUrl?: string | undefined;
+    username?: string | undefined;
+    password?: string | undefined;
+    resolution?: string | undefined;
+    fps?: number | undefined;
+    isActive?: boolean | undefined;
+}, {
+    name?: string | undefined;
+    location?: string | undefined;
+    rtspUrl?: string | undefined;
+    username?: string | undefined;
+    password?: string | undefined;
+    resolution?: string | undefined;
+    fps?: number | undefined;
+    isActive?: boolean | undefined;
+}>;
+export declare const toggleCameraSchema: z.ZodObject<{
+    isActive: z.ZodBoolean;
+}, "strip", z.ZodTypeAny, {
+    isActive: boolean;
+}, {
+    isActive: boolean;
+}>;
 export type IntakeInput = z.infer<typeof intakeSchema>;
 export type AssistInput = z.infer<typeof assistSchema>;
 export type ResourceSearchInput = z.infer<typeof resourceSearchSchema>;
+export type CreateCameraInput = z.infer<typeof createCameraSchema>;
+export type UpdateCameraInput = z.infer<typeof updateCameraSchema>;
+export type ToggleCameraInput = z.infer<typeof toggleCameraSchema>;

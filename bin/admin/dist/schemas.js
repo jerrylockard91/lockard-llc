@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.resourceSearchSchema = exports.resourceCategorySchema = exports.assistSchema = exports.intakeSchema = void 0;
+exports.toggleCameraSchema = exports.updateCameraSchema = exports.createCameraSchema = exports.resourceSearchSchema = exports.resourceCategorySchema = exports.assistSchema = exports.intakeSchema = void 0;
 const zod_1 = require("zod");
 const prisma_types_1 = require("./prisma-types");
 exports.intakeSchema = zod_1.z.object({
@@ -44,4 +44,18 @@ exports.resourceSearchSchema = zod_1.z.object({
         zipCode: zod_1.z.string().trim().min(3).max(20).optional()
     }).optional(),
     filters: zod_1.z.record(zod_1.z.string(), zod_1.z.unknown()).optional()
+});
+exports.createCameraSchema = zod_1.z.object({
+    name: zod_1.z.string().trim().min(1).max(200),
+    location: zod_1.z.string().trim().min(1).max(200),
+    rtspUrl: zod_1.z.string().trim().min(1).max(500),
+    username: zod_1.z.string().trim().min(1).max(200).optional(),
+    password: zod_1.z.string().min(1).max(200).optional(),
+    resolution: zod_1.z.string().trim().min(1).max(50),
+    fps: zod_1.z.number().int().positive(),
+    isActive: zod_1.z.boolean().default(true)
+});
+exports.updateCameraSchema = exports.createCameraSchema.partial();
+exports.toggleCameraSchema = zod_1.z.object({
+    isActive: zod_1.z.boolean()
 });

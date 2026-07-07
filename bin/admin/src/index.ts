@@ -1,4 +1,5 @@
 export * from './ai';
+export * from './camera';
 export * from './env';
 export * from './intake';
 export * from './json';

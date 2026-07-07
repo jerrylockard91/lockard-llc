@@ -144,3 +144,17 @@ model ResourceSearch {
   survivorProfile          SurvivorProfile? @relation(fields: [survivorProfileId], references: [id], onDelete: SetNull)
   provider                 ResourceProvider? @relation(fields: [providerId], references: [id], onDelete: SetNull)
 }
+
+model Camera {
+  id         String   @id @default(cuid())
+  name       String
+  location   String
+  rtspUrl    String
+  username   String?
+  password   String?
+  resolution String
+  fps        Int
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

@@ -48,6 +48,26 @@ export const resourceSearchSchema = z.object({
   filters: z.record(z.string(), z.unknown()).optional()
 });
 
+export const createCameraSchema = z.object({
+  name: z.string().trim().min(1).max(200),
+  location: z.string().trim().min(1).max(200),
+  rtspUrl: z.string().trim().min(1).max(500),
+  username: z.string().trim().min(1).max(200).optional(),
+  password: z.string().min(1).max(200).optional(),
+  resolution: z.string().trim().min(1).max(50),
+  fps: z.number().int().positive(),
+  isActive: z.boolean().default(true)
+});
+
+export const updateCameraSchema = createCameraSchema.partial();
+
+export const toggleCameraSchema = z.object({
+  isActive: z.boolean()
+});
+
 export type IntakeInput = z.infer<typeof intakeSchema>;
 export type AssistInput = z.infer<typeof assistSchema>;
 export type ResourceSearchInput = z.infer<typeof resourceSearchSchema>;
+export type CreateCameraInput = z.infer<typeof createCameraSchema>;
+export type UpdateCameraInput = z.infer<typeof updateCameraSchema>;
+export type ToggleCameraInput = z.infer<typeof toggleCameraSchema>;

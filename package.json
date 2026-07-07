@@ -2,7 +2,8 @@
   "name": "lockard-llc",
   "private": true,
   "workspaces": [
-    "admin",
-    "apps/dvogpt"
+    "bin/admin",
+    "src/apps/dvogpt",
+    "src/apps/lockard-live"
   ]
 }

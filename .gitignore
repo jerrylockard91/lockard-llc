@@ -110,3 +110,36 @@ firebase/config/apps/*/*.generated.env
 **/firebase.json
 **/lib/firebase_options.dart
 **/lib/firebase_options.json
+
+# Lockard runtime/state exclusions
+/var/
+/srv/
+/etc/
+/opt/
+/home/admin/projects/
+
+# Databases/state/logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.cache
+*.pid
+
+# Camera/media runtime data
+**/recordings/**
+**/clips/**
+**/events/**
+**/exports/**
+**/*.mp4
+**/*.ts
+!bin/**/*.ts
+!src/**/*.ts
+!ai/**/*.ts
+**/*.m3u8
+
+# Backup/runtime snapshots
+snapshots/
+backups/
+workspaces/
